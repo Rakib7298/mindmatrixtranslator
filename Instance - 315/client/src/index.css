@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 262 83% 58%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --radius: 0.75rem;
+    
+    /* Neumorphism variables */
+    --neu-bg: 240 10% 3.9%;
+    --neu-shadow-dark: 240 20% 1%;
+    --neu-shadow-light: 240 8% 8%;
+    --neu-inset-shadow-dark: inset 2px 2px 5px hsl(var(--neu-shadow-dark));
+    --neu-inset-shadow-light: inset -2px -2px 5px hsl(var(--neu-shadow-light));
+    --neu-outset-shadow-dark: 8px 8px 16px hsl(var(--neu-shadow-dark));
+    --neu-outset-shadow-light: -8px -8px 16px hsl(var(--neu-shadow-light));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(240 8% 5%) 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .neu-card {
+    background: hsl(var(--neu-bg));
+    box-shadow: var(--neu-outset-shadow-dark), var(--neu-outset-shadow-light);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-inset {
+    background: hsl(var(--neu-bg));
+    box-shadow: var(--neu-inset-shadow-dark), var(--neu-inset-shadow-light);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-button {
+    background: hsl(var(--neu-bg));
+    box-shadow: 6px 6px 12px hsl(var(--neu-shadow-dark)), -6px -6px 12px hsl(var(--neu-shadow-light));
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s ease;
+  }
+  
+  .neu-button:hover {
+    box-shadow: 4px 4px 8px hsl(var(--neu-shadow-dark)), -4px -4px 8px hsl(var(--neu-shadow-light));
+    transform: translateY(-1px);
+  }
+  
+  .neu-button:active {
+    box-shadow: var(--neu-inset-shadow-dark), var(--neu-inset-shadow-light);
+    transform: translateY(0);
+  }
+  
+  .neu-button:disabled {
+    opacity: 0.5;
+    box-shadow: 2px 2px 4px hsl(var(--neu-shadow-dark)), -2px -2px 4px hsl(var(--neu-shadow-light));
+    transform: none;
+  }
+  
+  .neu-input {
+    background: hsl(var(--neu-bg));
+    box-shadow: var(--neu-inset-shadow-dark), var(--neu-inset-shadow-light);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-input:focus {
+    box-shadow: var(--neu-inset-shadow-dark), var(--neu-inset-shadow-light), 0 0 0 2px hsl(var(--primary) / 0.3);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(262 83% 70%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
